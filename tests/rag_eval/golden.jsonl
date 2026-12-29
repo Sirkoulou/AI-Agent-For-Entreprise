@@ -1,0 +1,43 @@
+{"id": "q001", "question": "Quelle est l'histoire de cette entreprise ?", "role": "Stagiaire", "expected": [{"document": "Histoire et valeurs", "pages": [1, 2]}], "notes": "question frequente"}
+{"id": "q002", "question": "Quels sont ses differentes departements ?", "role": "Stagiaire", "expected": [{"document": "Histoire et valeurs", "pages": [1]}], "notes": "structure organizationnelle"}
+{"id": "q003", "question": "Quels services propose-t-elle ?", "role": "Stagiaire", "expected": [{"document": "Histoire et valeurs", "pages": [1]}], "notes": "offre services"}
+{"id": "q004", "question": "Comment fonctionne son departement informatique ?", "role": "Stagiaire", "expected": [{"document": "Guide d'organisation interne", "pages": [1, 2]}], "notes": "departement informatique"}
+{"id": "q005", "question": "Quelles sont les procedures a respecter ?", "role": "Stagiaire", "expected": [{"document": "Procedure de conformite", "pages": [1, 2]}], "notes": "procedures"}
+{"id": "q006", "question": "Quels outils sont utilise par les collaborateurs ?", "role": "Stagiaire", "expected": [], "notes": "hors corpus pas d'outil dans docs"}
+{"id": "q007", "question": "Comment demander un conge ?", "role": "Stagiaire", "expected": [{"document": "Regles de securite", "pages": [2]}], "notes": "procedure conge"}
+{"id": "q008", "question": "Quel est le montant de la prime de fin d'annee ?", "role": "Stagiaire", "expected": [], "notes": "hors corpus aucun resultat au-dessus seuil"}
+{"id": "q009", "question": "Comment fonctionne la cloche de notification ?", "role": "Stagiaire", "expected": [{"document": "Guide utilisateur", "pages": [1]}], "notes": "fonctionnalite"}
+{"id": "q010", "question": "Quelles sont les regles de securite a respecter ?", "role": "Stagiaire", "expected": [{"document": "Regles de securite", "pages": [2]}], "notes": "redondante coverage"}
+{"id": "q011", "question": "Comment acceder aux archives ?", "role": "Stagiaire", "expected": [{"document": "Archives", "pages": [1]}], "notes": "dossier Archives"}
+{"id": "q012", "question": "Que contient le catalogue 2026 ?", "role": "Stagiaire", "expected": [{"document": "Catalogue 2026", "pages": [1, 2, 3]}], "notes": "catalogue produits"}
+{"id": "q013", "question": "Comment faire une procedure de conformite ?", "role": "Equipe technique", "expected": [{"document": "Procedure de conformite", "pages": [1, 2]}], "notes": "rôle equipe technique"}
+{"id": "q014", "question": "Quels sont les dossiers accessibles en tant que stagiaire ?", "role": "Stagiaire", "expected": [{"document": "Presentation de l'entreprise", "pages": [1]}], "notes": "droits d'accès"}
+{"id": "q015", "question": "Comment retrouver un document sur les outils informatiques ?", "role": "Equipe technique", "expected": [{"document": "Guide d'organisation interne", "pages": [1, 2]}], "notes": "droits equipe technique"}
+{"id": "q016", "question": "Quelle est l'histoire de l'entreprise pour un nouveau stagiaire ?", "role": "Stagiaire", "expected": [{"document": "Histoire et valeurs", "pages": [1, 2]}], "notes": "accueil stagiaire"}
+{"id": "q017", "question": "Y a-t-il un guide sur l'organisation interne ?", "role": "Stagiaire", "expected": [{"document": "Guide d'organisation interne", "pages": [1]}], "notes": "vérification docs"}
+{"id": "q018", "question": "Quelle procedure suivre en cas de probleme de securite ?", "role": "Equipe technique", "expected": [{"document": "Regles de securite", "pages": [1, 2]}], "notes": "probleme securite"}
+{"id": "q019", "question": "Quel est le processus de mise en conformite ?", "role": "Administrateur", "expected": [{"document": "Procedure de conformite", "pages": [1, 2, 3]}], "notes": "rôle admin"}
+{"id": "q020", "question": "Listez les documents disponibles dans le dossier Procedures ?", "role": "Stagiaire", "expected": [{"document": "Regles de securite", "pages": [2]}, {"document": "Procedure de conformite", "pages": [1, 2]}], "notes": "multi-document"}
+{"id": "q021", "question": "Que trouve-t-on dans le catalogue 2026 ?", "role": "Stagiaire", "expected": [{"document": "Catalogue 2026", "pages": [1, 2, 3, 4]}], "notes": "catalogue listing"}
+{"id": "q022", "question": "Comment acceder aux archives documentaires ?", "role": "Stagiaire", "expected": [{"document": "Archives", "pages": [1]}], "notes": "dossier Archives accès"}
+{"id": "q023", "question": "Y a-t-il un document sur l'organisation interne ?", "role": "Stagiaire", "expected": [{"document": "Guide d'organisation interne", "pages": [1]}], "notes": "vérification organisation"}
+{"id": "q023b", "question": "Comment poser une question aux equipes techniques ?", "role": "Stagiaire", "expected": [], "notes": "hors corpus procédure RH non indexée"}
+{"id": "q024", "question": "Quelle est la procedure de conformite interne ?", "role": "Administrateur", "expected": [{"document": "Procedure de conformite", "pages": [1, 2]}], "notes": "conformité admin"}
+{"id": "q025", "question": "Quels documents sont dans le dossier Catalogue ?", "role": "Stagiaire", "expected": [{"document": "Catalogue 2026", "pages": [1, 2]}], "notes": "dossier catalogue"}
+{"id": "q026", "question": "Comment trouver l'histoire de l'entreprise ?", "role": "Stagiaire", "expected": [{"document": "Histoire et valeurs", "pages": [1, 2]}], "notes": "recherche histoire"}
+{"id": "q027", "question": "Y a-t-il un guide d'organisation ?", "role": "Stagiaire", "expected": [{"document": "Guide d'organisation interne", "pages": [1, 2]}], "notes": "guide organisation"}
+{"id": "q028", "question": "Que contient le fichier regles de securite ?", "role": "Stagiaire", "expected": [{"document": "Regles de securite", "pages": [1, 2]}], "notes": "contenu règles"}
+{"id": "q029", "question": "Quelle est la procedure en cas de probleme ?", "role": "Equipe technique", "expected": [{"document": "Procedure de conformite", "pages": [1, 2]}], "notes": "problème procédure"}
+{"id": "q030", "question": "Existe-t-il un document sur les outils informatiques ?", "role": "Stagiaire", "expected": [], "notes": "hors corpus outils non indexés"}
+{"id": "q031", "question": "Comment acceder aux archives ?", "role": "Stagiaire", "expected": [{"document": "Archives", "pages": [1]}], "notes": "redondance coverage archives"}
+{"id": "q032", "question": "Que trouve-t-on dans le catalogue ?", "role": "Stagiaire", "expected": [{"document": "Catalogue 2026", "pages": [1, 2, 3]}], "notes": "redondance catalogue"}
+{"id": "q033", "question": "Quelle est l'histoire de cette entreprise ?", "role": "Administrateur", "expected": [{"document": "Histoire et valeurs", "pages": [1, 2]}], "notes": "admin redondance"}
+{"id": "q034", "question": "Quels sont les departements de l'entreprise ?", "role": "Administrateur", "expected": [{"document": "Histoire et valeurs", "pages": [1]}], "notes": "admin structure"}
+{"id": "q035", "question": "Comment fonctionne le systeme de notification ?", "role": "Stagiaire", "expected": [{"document": "Guide utilisateur", "pages": [1]}], "notes": "admin notification"}
+{"id": "q036", "question": "Quelle est la politique de tele travail ?", "role": "Stagiaire", "expected": [], "notes": "admin hors corpus"}
+{"id": "q037", "question": "Comment demander un conge ?", "role": "Stagiaire", "expected": [{"document": "Regles de securite", "pages": [2]}], "notes": "admin redondance"}
+{"id": "q038", "question": "Quelle est la procedure de conformite ?", "role": "Equipe technique", "expected": [{"document": "Procedure de conformite", "pages": [1, 2, 3]}], "notes": "tech conformite"}
+{"id": "q039", "question": "Listez les documents accessibles par role stagiaire ?", "role": "Stagiaire", "expected": [{"document": "Histoire et valeurs", "pages": [1]}, {"document": "Guide d'organisation interne", "pages": [1]}], "notes": "droits par rôle"}
+{"id": "q040", "question": "Existe-t-il un document sur les outils ?", "role": "Equipe technique", "expected": [], "notes": "hors corpus"}
+{"id": "q041", "question": "Comment acceder aux archives ?", "role": "Stagiaire", "expected": [{"document": "Archives", "pages": [1]}], "notes": "droit stagiaire archives"}
+{"id": "q042", "question": "Que contient le catalogue 2026 ?", "role": "Stagiaire", "expected": [{"document": "Catalogue 2026", "pages": [1, 2, 3, 4]}], "notes": "catalogue complet"}

@@ -1,0 +1,192 @@
+/* AI-Entreprise design tokens */
+
+/* Local fonts - Inter family */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Inter-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/Inter-Medium.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/Inter-SemiBold.woff2') format('woff2');
+}
+
+:root {
+  /* Colors */
+  --color-primary: #1565e0;
+  --color-primary-ink: #0f4fb8;
+  --color-ink: #0b1536;
+  --color-muted: #566079;
+  --color-muted-disabled: #8a93a8;
+  --color-icon-disabled: #a9b2c6;
+  --color-border: #dde3ee;
+  --color-border-input: #c5cddd;
+  --color-border-tag: #acc8f4;
+  --color-separator: #e8ecf3;
+  --color-surface: #ffffff;
+  --color-surface-page: #f4f6fb;
+  --color-surface-sidebar: #f6f8fc;
+  --color-surface-panel: #f3f5f9;
+  --color-surface-nav-active: #e4eefd;
+  --color-surface-tag: #e9f1fd;
+  --color-surface-bubble: #e9f1fd;
+  --color-surface-avatar: #dce8fc;
+  --color-surface-info: #f3f7fe;
+  --color-surface-unread: #E9F1FD;
+  --color-border-info: #d6e4fa;
+  --color-overlay: rgba(11,21,54,.4);
+  
+  /* Error colors */
+  --color-error-bg: #fdefef;
+  --color-error-border: #f3c2c2;
+  --color-error-ink: #a11d1d;
+  
+  /* Success colors */
+  --color-success-bg: #e9f8f0;
+  --color-success-border: #a8e2c2;
+  --color-success-ink: #0b6b3a;
+  
+  /* Warning colors */
+  --color-warning-bg: #fff8e6;
+  --color-warning-border: #f3d68a;
+  --color-warning-ink: #9a4b00;
+  
+  /* Radius */
+  --radius: 14px;
+  --radius-input: 10px;
+  --radius-button: 999px;
+  --radius-tag: 999px;
+  --radius-modal: 16px;
+  --radius-sheet-top: 20px;
+  --radius-message: 12px;
+  --radius-bubble: 20px;
+  --radius-composer: 28px;
+  --radius-nav-item: 8px;
+  
+  /* Sizes */
+  --size-button: 44px;
+  --size-button-sm: 36px;
+  --size-input: 44px;
+  --size-topbar: 56px;
+  --size-sidebar: 260px;
+  --size-icon: 18px;
+  --size-avatar: 32px;
+  --size-avatar-profile: 64px;
+  --size-bell-badge: 16px;
+  --size-mobile-width: 390px;
+  --size-mobile-height: 844px;
+  --size-desktop-width: 1280px;
+  --size-desktop-height: 800px;
+  --size-chat-width: 760px;
+  --size-side-preview: 400px;
+  --size-modal-width: 440px;
+  --size-notification-panel: 380px;
+  --size-toast: 340px;
+  
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 40px;
+  
+  /* Page padding */
+  --page-padding-desktop: 32px 40px;
+  --page-padding-mobile: 16px;
+}
+
+/* Base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-family, 'Inter', system-ui, sans-serif);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  background-color: var(--color-surface-page);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+/* Button reset */
+button, input[type="button"], input[type="submit"] {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+/* Focus styles */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.chat-composer input:focus-visible {
+  outline: none;
+  outline-offset: 0;
+}
+
+/* Mobile styles */
+@media (max-width: 640px) {
+  :root {
+    --page-padding-desktop: 16px;
+  }
+  
+  body {
+    overflow-x: hidden;
+  }
+}

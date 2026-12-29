@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: var(--color-surface-panel);
+    color: var(--color-ink);
+    font-family: Inter, system-ui, sans-serif;
+  }
+
+  button {
+    font-family: inherit;
+  }
+}

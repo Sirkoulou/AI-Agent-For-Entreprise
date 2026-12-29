@@ -1,0 +1,138 @@
+name: ai-entreprise
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: ai-entreprise/api:local
+    user: "10001"
+    hostname: api
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      DATA_DIR: /data
+      ENV: ${ENV:-prod}
+      TZ: ${TZ:-/etc/localtime}
+    volumes:
+      - ai_entreprise_data:/data
+      - kb_documents:/data/uploads/kb
+      - /etc/localtime:/etc/localtime:ro
+      - ./app:/srv/app/app:ro
+      - ./tests:/srv/app/tests:ro
+      - ./db:/srv/app/db:ro
+    tmpfs:
+      - /tmp
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')\""]
+      interval: 15s
+      timeout: 5s
+      start_period: 40s
+      retries: 5
+    depends_on:
+      ollama:
+        condition: service_healthy
+    networks: [internal]
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+      network: host
+    image: ai-entreprise/web:local
+    depends_on:
+      - api
+    environment:
+      TZ: ${TZ:-/etc/localtime}
+    networks: [internal, edge]
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    tmpfs:
+      - /tmp
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+    restart: unless-stopped
+
+  ollama:
+    image: alpine/ollama:latest
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [internal]          # aucun port publié, aucune sortie Internet
+    restart: unless-stopped
+
+  # --- Tâches d'initialisation (réseau sortant autorisé, exécutées à la demande) ---
+  ollama-pull:
+    profiles: [init]
+    image: alpine/ollama:latest
+    volumes:
+      - ollama_models:/root/.ollama
+    environment:
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        test -n "$$OLLAMA_MODEL" || { echo "OLLAMA_MODEL doit être renseigné dans .env" >&2; exit 1; }
+        ollama serve & pid=$$!
+        until ollama list >/dev/null 2>&1; do sleep 1; done
+        ollama pull "$$OLLAMA_MODEL"
+        kill $$pid
+    networks: [edge]
+
+  models-init:
+    profiles: [init]
+    image: ai-entreprise/api:local
+    env_file:
+      - path: .env
+        required: false
+    user: "10001"
+    entrypoint: ["python", "-m", "app.rag.warmup"]
+    volumes:
+      - ai_entreprise_data:/data
+      - kb_documents:/data/uploads/kb
+      - /etc/localtime:/etc/localtime:ro
+      - ./app:/srv/app/app:ro
+      - ./tests:/srv/app/tests:ro
+      - ./db:/srv/app/db:ro
+    networks: [edge]
+
+  unit-test:
+    profiles: [test]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.unit-test
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp
+
+volumes:
+  ai_entreprise_data:
+  kb_documents:
+  ollama_models:
+
+networks:
+  internal:
+    internal: true                # pas de sortie Internet
+  edge:
+    driver: bridge

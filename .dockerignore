@@ -1,0 +1,15 @@
+.git
+.env
+data
+design/reference/png
+tests/fidelity/out
+**/__pycache__
+*.pyc
+docs
+.claude
+prompts
+web/node_modules
+web/.next
+web/dist
+web/coverage
+web/tsconfig.tsbuildinfo

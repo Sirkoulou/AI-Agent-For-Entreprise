@@ -1,0 +1,297 @@
+.agenda-date-picker {
+  position: relative;
+  width: 100%;
+}
+
+.agenda-date-picker-label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--color-ink);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.agenda-date-picker-trigger {
+  display: flex;
+  width: 100%;
+  min-height: var(--size-input);
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-input);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-align: left;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.agenda-date-picker-trigger:hover,
+.agenda-date-picker-trigger.is-open {
+  border-color: var(--color-primary);
+  background: var(--color-surface-info);
+}
+
+.agenda-date-picker-trigger.has-error {
+  border-color: var(--color-error-border);
+}
+
+.agenda-date-picker-trigger > svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.agenda-date-picker-trigger > span {
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agenda-date-picker-trigger > span.is-placeholder {
+  color: var(--color-muted-disabled);
+}
+
+.agenda-date-picker-trigger .agenda-date-picker-chevron {
+  width: 16px;
+  height: 16px;
+  stroke: var(--color-muted);
+}
+
+.agenda-date-picker-error {
+  display: block;
+  margin-top: 7px;
+  color: var(--color-error-ink);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.agenda-date-picker-popover {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  width: min(100%, 368px);
+  grid-template-columns: minmax(0, 1fr) 126px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.agenda-date-picker-calendar,
+.agenda-date-picker-time {
+  padding: 16px;
+}
+
+.agenda-date-picker-month-header,
+.agenda-date-picker-time-summary,
+.agenda-date-picker-month-actions,
+.agenda-date-picker-time-fields {
+  display: flex;
+  align-items: center;
+}
+
+.agenda-date-picker-month-header {
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--color-ink);
+  font-size: 13px;
+}
+
+.agenda-date-picker-month-actions {
+  gap: 2px;
+}
+
+.agenda-date-picker-month-actions button {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-nav-item);
+  color: var(--color-muted);
+}
+
+.agenda-date-picker-month-actions button:hover {
+  background: var(--color-surface-nav-active);
+  color: var(--color-primary-ink);
+}
+
+.agenda-date-picker-month-actions svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.agenda-date-picker-weekdays,
+.agenda-date-picker-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+
+.agenda-date-picker-weekdays {
+  margin-bottom: 5px;
+  color: var(--color-muted-disabled);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.agenda-date-picker-days {
+  color: var(--color-ink);
+  font-size: 12px;
+}
+
+.agenda-date-picker-days button {
+  width: 30px;
+  height: 30px;
+  justify-self: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: inherit;
+}
+
+.agenda-date-picker-days button:hover {
+  background: var(--color-surface-nav-active);
+  color: var(--color-primary-ink);
+}
+
+.agenda-date-picker-days button.is-today {
+  border-color: var(--color-border-tag);
+  color: var(--color-primary-ink);
+  font-weight: 600;
+}
+
+.agenda-date-picker-days button.is-selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-weight: 600;
+}
+
+.agenda-date-picker-today,
+.agenda-date-picker-done {
+  color: var(--color-primary-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.agenda-date-picker-today {
+  margin-top: 14px;
+}
+
+.agenda-date-picker-time {
+  border-left: 1px solid var(--color-separator);
+  background: var(--color-surface-panel);
+}
+
+.agenda-date-picker-time-label {
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.agenda-date-picker-time-summary {
+  gap: 7px;
+  margin: 12px 0 18px;
+  color: var(--color-ink);
+}
+
+.agenda-date-picker-time-summary svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.agenda-date-picker-time-summary strong {
+  font-size: 20px;
+  letter-spacing: .02em;
+}
+
+.agenda-date-picker-time-fields {
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.agenda-date-picker-time-fields label {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.agenda-date-picker-time-fields label span {
+  color: var(--color-muted);
+  font-size: 10px;
+}
+
+.agenda-date-picker-time-fields input {
+  width: 100%;
+  min-height: 34px;
+  padding: 0 6px;
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-input);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 13px;
+  text-align: center;
+}
+
+.agenda-date-picker-time-separator {
+  padding-bottom: 7px;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.agenda-date-picker-time p {
+  margin: 16px 0 18px;
+  color: var(--color-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.agenda-date-picker-done {
+  display: block;
+  margin-left: auto;
+}
+
+@media (max-width: 480px) {
+  .agenda-date-picker-popover {
+    right: auto;
+    left: 0;
+    width: min(100vw - 32px, 368px);
+  }
+}
+
+@media (max-width: 360px) {
+  .agenda-date-picker-popover {
+    grid-template-columns: 1fr;
+  }
+
+  .agenda-date-picker-time {
+    border-top: 1px solid var(--color-separator);
+    border-left: 0;
+  }
+}
